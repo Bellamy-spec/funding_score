@@ -1,11 +1,20 @@
 // pages/user/user.js
+const db = wx.cloud.database()
+const _ = db.command
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    userInfo: {
+      avatarUrl: 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png',
+      nickName: '你还没有登录',
+    },
+    currentActor: {
+      actorType: 0,
+      actorShow: '无',
+    },
   },
 
   /**
@@ -62,5 +71,22 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+
+  async onLoginTap(){
+    // console.log('进行登录操作')
+    // 匹配用户对象
+    const userInfo = (await db.collection('user').where({
+      _openid: '{openid}',
+    }).get()).data
+    if(userInfo.length == 0){
+      console.log('未匹配到用户信息')
+      // 跳转至注册页面
+      wx.navigateTo({
+        url: '/pages/register/register',
+      })
+    }else{
+      console.log('匹配到用户信息', userInfo[0])
+    }
+  },
 })

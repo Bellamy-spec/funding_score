@@ -1,0 +1,41 @@
+<!--pages/register/register.wxml-->
+<view class="register-page">
+
+  <view class="header">
+    <text class="title">创建账号</text>
+    <text class="subtitle">设置头像和昵称后即可完成注册</text>
+  </view>
+
+  <view class="form-card">
+
+    <view class="field">
+      <text class="label">头像</text>
+      <button class="avatar-wrapper" open-type="chooseAvatar" bindchooseavatar="onAvatar">
+        <image class="avatar" src="{{ avatarTempUrl }}" />
+        <text class="field-tip">点击设置</text>
+      </button>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="field">
+      <text class="label">昵称</text>
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="请输入昵称"
+        placeholder-style="color:#9e9e9e;"
+        maxlength="20"
+        bindchange="onNick"
+      />
+    </view>
+
+  </view>
+
+  <text class="agreement-tip">
+    点击“确定”，即表示同意《用户协议》与《隐私政策》
+  </text>
+
+  <button class="submit-btn" disabled="{{ !canSubmit }}" bindtap="onSubmit">确定</button>
+
+</view>
