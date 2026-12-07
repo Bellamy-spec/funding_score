@@ -1,4 +1,6 @@
 // pages/register/register.js
+const db = wx.cloud.database()
+const _ = db.command
 Page({
 
   /**
@@ -80,8 +82,18 @@ Page({
     this.confirmCanSubmit()
   },
 
-  onSubmit(){
-    console.log('提交至数据库')
+  async onSubmit(){
+    // console.log('提交至数据库')
+
+    // 获取当前用户的openid
+    const open_id_res = await wx.cloud.callFunction({
+      name: 'quickstartFunctions',
+      data: {
+        type: 'getOpenId',
+      },
+    })
+    const open_id = open_id_res.result.openid
+    console.log('获取到的openId', open_id)
   },
 
   confirmCanSubmit(){
