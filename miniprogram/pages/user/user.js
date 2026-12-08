@@ -123,4 +123,64 @@ Page({
     // 清除缓存
     wx.setStorageSync('userInfo', '')
   },
+
+  onAddActor(){
+    if(this.data.no_login){
+      wx.showToast({
+        icon: 'error',
+        title: '请先登录',
+        duration: 1500,
+      })
+    }else{
+      console.log('准备绑定身份')
+    }
+  },
+
+  onSwitchActor(){
+    if(this.data.no_login){
+      wx.showToast({
+        icon: 'error',
+        title: '请先登录',
+        duration: 1500,
+      })
+    }else{
+      if(this.data.userInfo.actors.length == 0){
+        wx.showToast({
+          icon: 'error',
+          title: '请先绑定身份',
+          duration: 1500,
+        })
+      }else{
+        console.log('准备切换身份')
+      }
+    }
+  },
+
+  actorManage(){
+    if(this.data.no_login){
+      wx.showToast({
+        icon: 'error',
+        title: '请先登录',
+        duration: 1500,
+      })
+    }else{
+      console.log('准备进行身份管理')
+    }
+  },
+
+  myFunc(){
+    if(this.data.no_login){
+      wx.showToast({
+        icon: 'error',
+        title: '请先登录',
+        duration: 1500,
+      })
+    }else{
+      console.log('有待进一步拓展')
+    }
+  },
+
+  onSettings(){
+    console.log('可收录更多与系统有关事项')
+  },
 })

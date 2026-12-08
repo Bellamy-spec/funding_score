@@ -68,6 +68,54 @@
 }
 
 /* 下方内容区域 */
-.content {
+/* .content {
   padding: 30rpx;
+} */
+
+/* 内容区（负边距上浮） */
+.content-box {
+  margin-top: -60rpx;
+  background: #fff;
+  border-radius: 40rpx 40rpx 0 0;
+  min-height: 600rpx;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
 }
+
+/* 水平按钮组 */
+.horizontal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+.action-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx 10rpx;
+  margin: 0 10rpx;
+  box-shadow: 0 4rpx 20rpx rgba(16, 166, 116, 0.08); /* 浅绿阴影 */
+  transition: transform 0.2s;
+}
+.action-card:active { transform: scale(0.96); }
+.icon-wrap {
+  width: 80rpx; height: 80rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 15rpx;
+}
+.green-light { background: rgba(67, 233, 123, 0.15); }
+.blue-light { background: rgba(74, 144, 226, 0.15); }
+.iconfont { font-size: 40rpx; }
+.action-text { font-size: 26rpx; color: #333; }
+
+/* 列表区 */
+.divider { height: 20rpx; background: #f8f8f8; margin: 0 -30rpx 20rpx; }
+.list-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 30rpx 10rpx; border-bottom: 1rpx solid #f0f0f0;
+}
+.item-title { font-size: 30rpx; color: #333; }
+.item-arrow { font-size: 40rpx; color: #ccc; }
