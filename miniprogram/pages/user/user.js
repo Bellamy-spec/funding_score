@@ -15,6 +15,8 @@ Page({
       actorType: 0,
       actorShow: '无',
     },
+    // 登录标志
+    no_login: true,
   },
 
   /**
@@ -35,7 +37,14 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    // 从缓存当中读取用户信息并填充
+    const userInfo = wx.getStorageSync('userInfo')
+    if(userInfo != ''){
+      this.setData({
+        userInfo,
+        no_login: false,
+      })
+    }
   },
 
   /**
@@ -87,6 +96,31 @@ Page({
       })
     }else{
       console.log('匹配到用户信息', userInfo[0])
+
+      // 用户信息加入缓存
+      wx.setStorageSync('userInfo', userInfo[0])
+
+      this.setData({
+        userInfo: userInfo[0],
+        no_login: false,
+      })
     }
+  },
+
+  onLogoutTap(){
+    this.setData({
+      no_login: true,
+      userInfo: {
+        avatarUrl: 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png',
+        nickName: '你还没有登录',
+      },
+      currentActor: {
+        actorType: 0,
+        actorShow: '无',
+      },
+    })
+
+    // 清除缓存
+    wx.setStorageSync('userInfo', '')
   },
 })

@@ -83,17 +83,45 @@ Page({
   },
 
   async onSubmit(){
-    // console.log('提交至数据库')
+    try{
+      // 头像上传云存储并拿到fileID
+      const avatar_fileID = await this.uploadAvatar(this.data.avatarTempUrl)
+      console.log('头像的云存储fileID', avatar_fileID)
 
-    // 获取当前用户的openid
-    const open_id_res = await wx.cloud.callFunction({
-      name: 'quickstartFunctions',
-      data: {
-        type: 'getOpenId',
-      },
-    })
-    const open_id = open_id_res.result.openid
-    console.log('获取到的openId', open_id)
+      // 数据库创建用户信息
+      const addRes = await db.collection('user').add({
+        data: {
+          // openId: open_id, 这个会自动生成为_openid字段
+          avatarUrl: avatar_fileID,
+          nickName: this.data.nickName,
+          actors: [],
+        },
+      })
+
+      // 用户信息加入缓存
+      const userInfo = (await db.collection('user').where({
+        _id: addRes._id,
+      }).get()).data
+      wx.setStorageSync('userInfo', userInfo[0])
+
+      console.log('创建用户成功', addRes)
+      wx.showToast({
+        icon: 'success',
+        title: '注册成功',
+        duration: 1500,
+      })
+
+      setTimeout(() => {
+        wx.switchTab({ url: '/pages/user/user' })
+      }, 1500)
+    }catch(err){
+      console.error('注册失败', err)
+      wx.showToast({
+        icon: 'error',
+        title: '注册失败',
+        duration: 1500,
+      })
+    }
   },
 
   confirmCanSubmit(){
@@ -102,5 +130,15 @@ Page({
       canSubmit: this.data.avatarTempUrl != 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png' 
       && this.data.nickName != ''
     })
+  },
+
+  async uploadAvatar(tempPath){
+    const ext = tempPath.split('.').pop()
+    const cloudPath = `avatars/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
+    const res = await wx.cloud.uploadFile({
+      cloudPath,
+      filePath: tempPath,
+    })
+    return res.fileID
   },
 })

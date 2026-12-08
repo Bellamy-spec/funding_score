@@ -4,7 +4,8 @@
   <!-- 顶部绿色用户信息区域 -->
   <view class="user-header">
     <!-- 右上角登录按钮 -->
-    <view class="login-btn" bind:tap="onLoginTap">登录</view>
+    <view wx:if="{{ no_login }}" class="login-btn" bind:tap="onLoginTap">登录</view>
+    <view wx:else class="login-btn" bind:tap="onLogoutTap">退出登录</view>
 
     <!-- 左上角提示当前身份 -->
     <view class="actor-show">当前身份：{{ currentActor.actorShow }}</view>
