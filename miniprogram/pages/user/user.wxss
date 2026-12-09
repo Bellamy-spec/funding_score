@@ -16,7 +16,7 @@
 /* 右上角登录按钮 */
 .login-btn {
   position: absolute;
-  top: 40rpx;
+  top: 75rpx;
   right: 40rpx;
   padding: 8rpx 32rpx;
   font-size: 26rpx;
@@ -30,8 +30,8 @@
 /* 左上角显示用户当前身份 */
 .actor-show {
   position: absolute;
-  top: 40rpx;
-  left: 20rpx;
+  top: 10rpx;
+  left: 5rpx;
   padding: 8rpx 32rpx;
   font-size: 30rpx;
   line-height: 1.6;

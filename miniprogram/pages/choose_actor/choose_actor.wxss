@@ -1,0 +1,96 @@
+/* pages/choose_actor/choose_actor.wxss */
+page {
+  background: #f6f7f9;
+}
+
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eafaf1 0%, #f6f7f9 45%);
+  box-sizing: border-box;
+  padding: 0 48rpx;
+}
+
+/* 标题 */
+.header {
+  padding-top: 12vh;
+  text-align: center;
+}
+.title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  letter-spacing: 2rpx;
+}
+.subtitle {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 卡片组：中部偏上 */
+.role-list {
+  margin-top: 8vh;        /* 与标题拉开距离，整体落在中部偏上 */
+}
+
+.role-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 36rpx 30rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(16, 166, 116, 0.08);
+  transition: transform 0.15s ease;
+}
+.card-hover {
+  transform: scale(0.97);
+}
+
+/* 左侧图标圆底 */
+.icon-box {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 26rpx;
+  flex-shrink: 0;
+}
+.icon { font-size: 46rpx; }
+
+.admin-bg   { background: rgba(16, 166, 116, 0.15); }
+.teacher-bg { background: rgba(74, 144, 226, 0.15); }
+.parent-bg  { background: rgba(255, 159, 67, 0.15); }
+
+/* 中间文字 */
+.text-box {
+  flex: 1;
+}
+.role-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #222;
+}
+.role-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 右侧箭头 */
+.arrow {
+  font-size: 44rpx;
+  color: #ccc;
+  line-height: 1;
+}
+
+/* 底部 */
+.footer {
+  margin-top: 10vh;
+  text-align: center;
+}
+.footer-text {
+  font-size: 24rpx;
+  color: #bbb;
+}

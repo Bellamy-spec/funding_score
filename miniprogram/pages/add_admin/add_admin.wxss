@@ -1,0 +1,224 @@
+/* pages/add_admin/add_admin.wxss */
+page {
+  background: #f6f7f9;
+}
+
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eafaf1 0%, #f6f7f9 40%);
+  box-sizing: border-box;
+  padding: 0 30rpx 60rpx;
+}
+
+/* ===== 标题 ===== */
+.header {
+  padding: 8vh 10rpx 6vh;
+}
+.title {
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+.subtitle {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* ===== 表单卡片 ===== */
+.form-card {
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 20rpx 34rpx;
+  box-shadow: 0 8rpx 24rpx rgba(16, 166, 116, 0.06);
+}
+
+.form-item {
+  padding: 36rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: relative;
+}
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 22rpx;
+}
+.req {
+  color: #ff4d4f;
+  margin-right: 6rpx;
+  font-size: 26rpx;
+}
+
+/* ===== 学校选择器 ===== */
+.picker-box {
+  height: 88rpx;
+  background: #f8f9fa;
+  border: 2rpx solid #eef0f2;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+.picker-text {
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 44rpx;
+}
+.picker-ph {
+  font-size: 28rpx;
+  color: #bbb;
+  margin-bottom: 44rpx;
+}
+.picker-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+  transform: rotate(90deg);
+  transition: transform 0.2s;
+  line-height: 1;
+}
+.picker-arrow.up {
+  transform: rotate(-90deg);
+}
+
+/* 下拉面板 */
+.picker-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 170rpx;
+  z-index: 20;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.12);
+  border: 1rpx solid #eef0f2;
+  overflow: hidden;
+}
+.picker-scroll {
+  max-height: 480rpx;
+}
+.picker-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.picker-opt:last-child {
+  border-bottom: none;
+}
+.picker-opt.on {
+  background: rgba(16, 166, 116, 0.08);
+}
+.opt-name {
+  font-size: 28rpx;
+  color: #333;
+}
+.opt-region {
+  font-size: 24rpx;
+  color: #999;
+  background: #f2f3f5;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+/* ===== 输入框 ===== */
+.input-box {
+  height: 88rpx;
+  background: #f8f9fa;
+  border: 2rpx solid #eef0f2;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+.input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+  height: 100%;
+}
+.ph {
+  color: #bbb;
+  font-size: 28rpx;
+}
+.prefix {
+  font-size: 28rpx;
+  color: #666;
+  padding-right: 20rpx;
+  margin-right: 20rpx;
+  border-right: 1rpx solid #e0e0e0;
+}
+.clear {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 32rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #ddd;
+  color: #fff;
+  font-size: 24rpx;
+}
+
+/* 验证码行 */
+.code-box {
+  padding: 0 12rpx 0 24rpx;
+}
+.code-btn {
+  flex-shrink: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 26rpx;
+  background: linear-gradient(135deg, #10a674 0%, #43e97b 100%);
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+}
+.code-btn.disabled {
+  background: #d8dadb;
+  color: #fff;
+}
+
+.tip {
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  color: #aaa;
+}
+
+/* ===== 提交 ===== */
+.submit-wrap {
+  margin-top: 70rpx;
+  padding: 0 6rpx;
+}
+.submit-btn {
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #10a674 0%, #43e97b 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 46rpx;
+  box-shadow: 0 10rpx 24rpx rgba(16, 166, 116, 0.25);
+}
+.submit-btn.disabled {
+  background: #d4d6d8;
+  box-shadow: none;
+}
+.agreement {
+  margin-top: 26rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: #aaa;
+}
+.agreement .dot {
+  color: #10a674;
+  margin-right: 4rpx;
+}

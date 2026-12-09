@@ -133,6 +133,9 @@ Page({
       })
     }else{
       console.log('准备绑定身份')
+      wx.navigateTo({
+        url: '/pages/choose_actor/choose_actor',
+      })
     }
   },
 

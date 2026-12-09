@@ -1,0 +1,53 @@
+<!--pages/choose_actor/choose_actor.wxml-->
+<view class="page">
+
+  <!-- 顶部标题区 -->
+  <view class="header">
+    <view class="title">选择你要绑定的身份</view>
+    <view class="subtitle">身份决定你能使用的功能，后续可添加或切换</view>
+  </view>
+
+  <!-- 中部偏上：三个垂直排布按钮 -->
+  <view class="role-list">
+
+    <view class="role-card role-admin" hover-class="card-hover" bind:tap="onSelectRole" data-role="admin">
+      <view class="icon-box admin-bg">
+        <text class="icon">🏫</text>
+      </view>
+      <view class="text-box">
+        <view class="role-name">我是学校管理员</view>
+        <view class="role-desc">设置本校评分规则，管理全校班级与学生</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="role-card role-teacher" hover-class="card-hover" bind:tap="onSelectRole" data-role="teacher">
+      <view class="icon-box teacher-bg">
+        <text class="icon">👨‍🏫</text>
+      </view>
+      <view class="text-box">
+        <view class="role-name">我是班主任</view>
+        <view class="role-desc">管理本班学生，审核问卷</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="role-card role-parent" hover-class="card-hover" bind:tap="onSelectRole" data-role="student">
+      <view class="icon-box parent-bg">
+        <text class="icon">👨‍👩‍👧</text>
+      </view>
+      <view class="text-box">
+        <view class="role-name">我是学生/家长</view>
+        <view class="role-desc">填写调查问卷，查看评分结果</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer">
+    <text class="footer-text">绑定后可在「切换身份」或「身份管理」中随时切换身份</text>
+  </view>
+
+</view>

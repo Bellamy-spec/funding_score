@@ -1,0 +1,173 @@
+// pages/add_admin/add_admin.js
+const db = wx.cloud.database()
+const _ = db.command
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    schoolList: [],
+    schoolName: '',
+    selectedSchool: {},
+    pickerShow: false,
+    phone: '',
+    code: '',
+    canSend: false,
+    countdown: 0,
+    canSubmit: false,
+  },
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  async onLoad(options) {
+    const schoolList = (await db.collection('school').where({}).get()).data
+    console.log('获取到的学校数据', schoolList)
+    this.setData({schoolList})
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload() {
+
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage() {
+
+  },
+
+  onShowPicker(){
+    this.setData({
+      pickerShow: !this.data.pickerShow,
+    })
+  },
+
+  onPickSchool(e){
+    const school = e.currentTarget.dataset.item
+    console.log('选中学校：', school)
+    this.setData({
+      schoolName: school.school_name,
+      pickerShow: false,
+      selectedSchool: school,
+    })
+  },
+
+  onTapPage(){
+    // 收起下拉面板
+    this.setData({
+      pickerShow: false,
+    })
+  },
+
+  onPhoneInput(e){
+    const phone = e.detail.value
+    console.log('电话号码输入中：', phone)
+    this.setData({phone})
+    this.confirmCanSend()
+  },
+
+  confirmCanSend(){
+    if(this.data.phone.length == 11 && this.data.phone.slice(0, 1) == '1'){
+      this.setData({
+        canSend: true,
+      })
+    }else{
+      this.setData({
+        canSend: false,
+      })
+    }
+  },
+
+  onCodeInput(e){
+    const code = e.detail.value
+    console.log('验证码输入中：', code)
+    this.setData({code})
+    this.confirmCanSubmit()
+  },
+
+  onSendCode(){
+    if(this.data.canSend){
+      // 发送验证码的操作
+      if(this.data.phone != this.data.selectedSchool.manager_phone){
+        console.log('与提供的手机号不符')
+        wx.showToast({
+          icon: 'error',
+          title: '手机号不符',
+          duration: 1500,
+        })
+      }else{
+        console.log('即将发送验证码')
+      }
+    }else{
+      console.log('不可发送')
+    }
+  },
+
+  confirmCanSubmit(){
+    if(this.data.schoolName != '' && this.data.code.length == 6){
+      this.setData({
+        canSubmit: true,
+      })
+    }else{
+      this.setData({
+        canSubmit: false,
+      })
+    }
+  },
+
+  onSubmit(){
+    if(this.data.canSubmit){
+      // 提交至数据库的操作
+      console.log('准备提交至数据库')
+    }else{
+      console.log('不可提交')
+    }
+  },
+
+  onClearPhone(){
+    console.log('清空手机号码显示')
+    this.setData({
+      phone: '',
+    })
+  },
+})

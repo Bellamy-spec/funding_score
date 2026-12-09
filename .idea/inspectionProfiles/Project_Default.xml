@@ -1,0 +1,109 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <value>
+          <list size="13">
+            <item index="0" class="java.lang.String" itemvalue="Bottleneck" />
+            <item index="1" class="java.lang.String" itemvalue="PyMuPDF" />
+            <item index="2" class="java.lang.String" itemvalue="scipy" />
+            <item index="3" class="java.lang.String" itemvalue="traits" />
+            <item index="4" class="java.lang.String" itemvalue="scikit-learn" />
+            <item index="5" class="java.lang.String" itemvalue="nipype" />
+            <item index="6" class="java.lang.String" itemvalue="kiwisolver" />
+            <item index="7" class="java.lang.String" itemvalue="numpy" />
+            <item index="8" class="java.lang.String" itemvalue="pandas" />
+            <item index="9" class="java.lang.String" itemvalue="matplotlib" />
+            <item index="10" class="java.lang.String" itemvalue="lxml" />
+            <item index="11" class="java.lang.String" itemvalue="Pillow" />
+            <item index="12" class="java.lang.String" itemvalue="selenium" />
+          </list>
+        </value>
+      </option>
+    </inspection_tool>
+    <inspection_tool class="PyPep8Inspection" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+      <option name="ignoredErrors">
+        <list>
+          <option value="E402" />
+          <option value="E401" />
+        </list>
+      </option>
+    </inspection_tool>
+    <inspection_tool class="PyUnresolvedReferencesInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredIdentifiers">
+        <list>
+          <option value="dm.dm.scores.models.Record.objects" />
+          <option value="dm.workload.models.Task.objects" />
+          <option value="dm.workload.models.WorkloadRecord.objects" />
+          <option value="dm.long_leave.models.ClassInfo.objects" />
+          <option value="dm.backtoschool.models.Student.objects" />
+          <option value="dm.backtoschool.models.Class.objects" />
+          <option value="dm.backtoschool.models.Task.objects" />
+          <option value="dm.sport_meet.models.Athletes.objects" />
+          <option value="dm.sport_meet.models.PutName.objects" />
+          <option value="dm.long_leave.models.AbsentStudents.objects" />
+          <option value="dm.workload.models.SubLesson.objects" />
+          <option value="dm.zzbm.models.Task.objects" />
+          <option value="django.db.models.fields.related.ForeignKey.year" />
+          <option value="dm.zzbm.models.Student.objects" />
+          <option value="dm.artday.models.Costume.objects" />
+          <option value="dm.cars_id.models.CarRecord.objects" />
+          <option value="dm.artday.models.Program.objects" />
+          <option value="dm.artday.models.Designer.objects" />
+          <option value="dm.artday.models.Performer.objects" />
+          <option value="dm.math_culture.models.Material.objects" />
+          <option value="dm.dm.scores.models.Investigation.objects" />
+          <option value="django.db.models.fields.related.ForeignKey.school_year" />
+          <option value="dm.dm.scores.models.Paper.objects" />
+          <option value="dm.dm.scores.models.NewStudent.objects" />
+          <option value="dm.classclean.models.ClassCleanScore.objects" />
+          <option value="dm.classclean.models.ClassCleanRecord.objects" />
+          <option value="dm.long_leave.models.LongLeaveRecord.objects" />
+          <option value="dm.bank_id.models.BKRecord.objects" />
+          <option value="django.db.models.fields.DateField.year" />
+          <option value="django.db.models.fields.related.ForeignKey.head_name" />
+          <option value="django.db.models.fields.related.ForeignKey.code" />
+          <option value="dm.su_manage.models.SchoolYear.objects" />
+          <option value="dm.su_manage.models.Department.objects" />
+          <option value="dm.su_manage.models.Member.objects" />
+          <option value="django.db.models.fields.CharField.split" />
+          <option value="django.db.models.fields.related.ForeignKey.department" />
+          <option value="django.db.models.fields.CharField.__add__" />
+          <option value="dm.cm_eva.models.CMScore.objects" />
+          <option value="django.db.models.fields.CharField.__getitem__" />
+          <option value="django.db.models.fields.related.ForeignKey.start_time" />
+          <option value="django.db.models.fields.related.ForeignKey.format_start_time" />
+          <option value="django.db.models.fields.related.ForeignKey.start_time_1" />
+          <option value="django.db.models.fields.related.ForeignKey.format_start_time_1" />
+          <option value="django.db.models.fields.related.ForeignKey.start_time_2" />
+          <option value="django.db.models.fields.related.ForeignKey.format_start_time_2" />
+          <option value="django.db.models.fields.related.ForeignKey.start_time_3" />
+          <option value="django.db.models.fields.related.ForeignKey.format_start_time_3" />
+          <option value="django.db.models.fields.related.ForeignKey.start_time_4" />
+          <option value="django.db.models.fields.related.ForeignKey.format_start_time_4" />
+          <option value="django.db.models.fields.related.ForeignKey.start_time_5" />
+          <option value="django.db.models.fields.related.ForeignKey.format_start_time_5" />
+          <option value="dm.exercise_eva.models.ShortAbst.objects" />
+          <option value="django.db.models.fields.IntegerField.__sub__" />
+          <option value="django.db.models.fields.DecimalField.__sub__" />
+          <option value="dm.exercise_eva.models.ExerciseScore.objects" />
+          <option value="django.db.models.fields.IntegerField.*" />
+          <option value="django.db.models.fields.related.ForeignKey.get_items_max" />
+          <option value="dm.praises.models.Task.objects" />
+          <option value="dm.praises.models.ClassSubmit.objects" />
+          <option value="dm.praises.models.StudentSubmit.objects" />
+          <option value="django.db.models.fields.related.ForeignKey.grade_num" />
+          <option value="django.db.models.fields.related.ForeignKey.cs" />
+          <option value="django.db.models.fields.related.ForeignKey.task_belong" />
+          <option value="django.db.models.fields.related.ForeignKey.get_max_num" />
+          <option value="dm.exercise_eva.models.ECOScore.objects" />
+          <option value="dm.long_leave.models.StayTask.objects" />
+          <option value="django.db.models.fields.related.ForeignKey.date_str" />
+          <option value="dm.long_leave.models.StayRecord.objects" />
+          <option value="dm.dm.scores.models.GoHomeStudent.objects" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

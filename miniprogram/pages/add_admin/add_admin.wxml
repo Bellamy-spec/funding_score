@@ -1,0 +1,90 @@
+<!--pages/add_admin/add_admin.wxml-->
+<view class="page" bind:tap="onTapPage">
+
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="title">绑定所属学校</view>
+    <view class="subtitle">请选择学校并验证管理员手机号</view>
+  </view>
+
+  <!-- 表单卡片 -->
+  <view class="form-card">
+
+    <!-- 1. 选择学校（自定义下拉） -->
+    <view class="form-item">
+      <view class="label">
+        <text class="req">*</text>所在学校
+      </view>
+      <view class="picker-box" catchtap="onShowPicker">
+        <text class="{{schoolName ? 'picker-text' : 'picker-ph'}}">
+          {{schoolName || '请点击选择学校'}}
+        </text>
+        <text class="picker-arrow {{pickerShow ? 'up' : ''}}">›</text>
+      </view>
+
+      <!-- 下拉列表（用 wx:if 控制显隐） -->
+      <view class="picker-panel" wx:if="{{pickerShow}}">
+        <scroll-view class="picker-scroll" scroll-y>
+          <view class="picker-opt {{schoolName === item.school_name ? 'on' : ''}}"
+                wx:for="{{schoolList}}"
+                wx:key="_id"
+                data-item="{{item}}"
+                catchtap="onPickSchool">
+            <text class="opt-name">{{item.school_name}}</text>
+            <text class="opt-region">{{item.region_belong}}</text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 2. 手机号 -->
+    <view class="form-item">
+      <view class="label">
+        <text class="req">*</text>管理员手机号
+      </view>
+      <view class="input-box">
+        <text class="prefix">+86</text>
+        <input class="input"
+              type="number"
+              maxlength="11"
+              placeholder="请输入 11 位手机号"
+              placeholder-class="ph"
+              value="{{phone}}"
+              bindinput="onPhoneInput" />
+        <text class="clear" wx:if="{{phone}}" bindtap="onClearPhone">×</text>
+      </view>
+      <view class="tip">需与学校预留的管理员手机号一致</view>
+    </view>
+
+    <!-- 3. 验证码 -->
+    <view class="form-item">
+      <view class="label">
+        <text class="req">*</text>短信验证码
+      </view>
+      <view class="input-box code-box">
+        <input class="input"
+              type="number"
+              maxlength="6"
+              placeholder="请输入 6 位验证码"
+              placeholder-class="ph"
+              value="{{code}}"
+              bindinput="onCodeInput" />
+        <view class="code-btn {{canSend ? '' : 'disabled'}}" bindtap="onSendCode">
+          {{countdown > 0 ? countdown + 's 后重发' : '获取验证码'}}
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-wrap">
+    <view class="submit-btn {{canSubmit ? '' : 'disabled'}}" bindtap="onSubmit">
+      确认绑定
+    </view>
+    <view class="agreement">
+      <text class="dot">·</text>提交即表示同意《服务协议》并授权核验身份
+    </view>
+  </view>
+
+</view>
