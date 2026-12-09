@@ -55,6 +55,9 @@
       </view>
       <view class="tip">需与学校预留的管理员手机号一致</view>
     </view>
+    <!-- <button type="primary" open-type="getPhoneNumber" bindgetphonenumber="onGetPhoneNumber">
+      获取手机号
+    </button> -->
 
     <!-- 3. 验证码 -->
     <view class="form-item">
