@@ -47,18 +47,49 @@ exports.main = async (event, context) => {
       if (body.code === 'OK') {
         // 调试时能看到真实验证码：body.verifyCode
         // 验证码在 Model.VerifyCode 里（不是 body.verifyCode）
-        const verifyCode = (body.model && body.model.verifyCode) || ''
-        return { ok: true, debugCode: verifyCode }
+        // const verifyCode = (body.model && body.model.verifyCode) || ''
+        return {
+          ok: true, 
+          // debugCode: verifyCode,    // 生产环境不返回
+        }
       }
-      return { ok: false, msg: body.message || '发送失败' }
+      return { ok: false, log: body.message || '发送失败', msg: '验证码发送失败' }
     } catch (e) {
       console.error('send 失败', e)
-      return { ok: false, msg: e.message, recommend: e.data && e.data.Recommend }
+      return {
+        ok: false, 
+        log: e.message, 
+        recommend: e.data && e.data.Recommend, 
+        msg: '验证码发送失败',
+      }
     }
   }
 
   // 核验验证码
   if(event.action == 'verify'){
     // return '核验'
+    if (!/^\d{6}$/.test(event.code || '')) {
+      return { ok: false, msg: '验证码为 6 位数字' }
+    }
+    const req = new Dypnsapi20170525.CheckSmsVerifyCodeRequest({
+      phoneNumber: event.phone,
+      countryCode: '86',
+      verifyCode: event.code
+    })
+    // return('能通')
+    try {
+      const resp = await client.checkSmsVerifyCodeWithOptions(req, runtime)
+      const body = resp.body || {}
+      // return body
+      if (body.code === 'OK' && body.model.verifyResult === 'PASS') {
+        return { ok: true }
+      }
+      return { ok: false, msg: '验证码错误或已过期' }
+    } catch (e) {
+      console.error('verify 失败', e)
+      return { ok: false, log: e.message, msg: '验证码错误或已过期' }
+    }
   }
+
+  return { ok: false, msg: '未知的 action' }
 }
