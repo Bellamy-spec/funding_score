@@ -76,6 +76,7 @@
           {{countdown > 0 ? countdown + 's 后重发' : '获取验证码'}}
         </view>
       </view>
+      <view class="tip-err">{{ errMsg }}</view>
     </view>
 
   </view>

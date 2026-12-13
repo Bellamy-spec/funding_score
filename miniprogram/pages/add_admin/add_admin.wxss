@@ -191,6 +191,11 @@ page {
   font-size: 23rpx;
   color: #aaa;
 }
+.tip-err {
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  color: #fc0707;
+}
 
 /* ===== 提交 ===== */
 .submit-wrap {

@@ -1,6 +1,7 @@
 // pages/add_admin/add_admin.js
 const db = wx.cloud.database()
 const _ = db.command
+const util = require('../../utils/util.js')
 Page({
 
   /**
@@ -16,6 +17,7 @@ Page({
     canSend: false,
     countdown: 0,
     canSubmit: false,
+    errMsg: '',
   },
 
   /**
@@ -137,6 +139,29 @@ Page({
         })
       }else{
         console.log('即将发送验证码')
+
+        // 调用写好的云函数接口发送短信验证码
+        wx.cloud.callFunction({
+          name: 'aliSms',
+          data: {
+            action: 'send',
+            phone: this.data.phone,
+          }
+        }).then(res => {
+          if(res.result.ok){
+            console.log('验证码发送成功')
+          }else{
+            console.log('验证码发送失败')
+            wx.showToast({
+              icon: 'error',
+              title: '发送失败',
+              duration: 1500,
+            })
+          }
+
+          // 60秒倒计时
+          this.startCountDown()
+        })
       }
     }else{
       console.log('不可发送')
@@ -159,6 +184,33 @@ Page({
     if(this.data.canSubmit){
       // 提交至数据库的操作
       console.log('准备提交至数据库')
+
+      // 调用写好的云函数接口进行验证
+      wx.cloud.callFunction({
+        name: 'aliSms',
+        data: {
+          action: 'verify',
+          phone: this.data.phone,
+          code: this.data.code,
+        }
+      }).then(async res => {
+        const result = res.result
+        if(result.ok){
+          wx.showToast({
+            icon: 'success',
+            title: '验证通过',
+            duration: 1500,
+          })
+          await util.sleep(1500)
+          console.log('再进行下一步操作')
+
+          // 调用写好的云函数接口将当前用户openid提交至数据库相应记录
+        }else{
+          this.setData({
+            errMsg: result.msg,
+          })
+        }
+      })
     }else{
       console.log('不可提交')
     }
@@ -169,5 +221,27 @@ Page({
     this.setData({
       phone: '',
     })
+  },
+
+  startCountDown() {
+    let time = 60
+    this.setData({
+      countdown: time,
+      canSend: false,
+    })
+    const timer = setInterval(() => {
+      time--
+      if(time <= 0){
+        clearInterval(timer)
+        this.setData({
+          countdown: time,
+          canSend: true,
+        })
+      }else{
+        this.setData({
+          countdown: time,
+        })
+      }
+    }, 1000)
   },
 })
