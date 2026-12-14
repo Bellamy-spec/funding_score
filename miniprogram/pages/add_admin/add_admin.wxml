@@ -35,6 +35,7 @@
           </view>
         </scroll-view>
       </view>
+      <view class="tip-err">{{ schoolTip }}</view>
     </view>
 
     <!-- 2. 手机号 -->

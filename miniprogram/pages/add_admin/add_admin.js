@@ -18,6 +18,7 @@ Page({
     countdown: 0,
     canSubmit: false,
     errMsg: '',
+    schoolTip: '',
   },
 
   /**
@@ -137,6 +138,10 @@ Page({
           title: '手机号不符',
           duration: 1500,
         })
+      }else if(this.data.selectedSchool.manager_openid != ''){
+        this.setData({
+          schoolTip: '所选学校已绑定管理员',
+        })
       }else{
         console.log('即将发送验证码')
 
@@ -196,15 +201,22 @@ Page({
       }).then(async res => {
         const result = res.result
         if(result.ok){
-          wx.showToast({
-            icon: 'success',
-            title: '验证通过',
-            duration: 1500,
-          })
-          await util.sleep(1500)
-          console.log('再进行下一步操作')
-
-          // 调用写好的云函数接口将当前用户openid提交至数据库相应记录
+          if(this.data.phone != this.data.selectedSchool.manager_phone){
+            // 防止用户更换学校
+            this.setData({
+              errMsg: '所选学校手机号与当前验证手机号不一致',
+            })
+          }else{
+            wx.showToast({
+              icon: 'success',
+              title: '验证通过',
+              duration: 1500,
+            })
+            await util.sleep(1500)
+            console.log('再进行下一步操作')
+  
+            // 调用写好的云函数接口将当前用户openid提交至数据库相应记录
+          }
         }else{
           this.setData({
             errMsg: result.msg,
@@ -244,4 +256,8 @@ Page({
       }
     }, 1000)
   },
+
+  checkPhone(){
+    // 检查当前用户是否已绑定学校
+  }
 })
