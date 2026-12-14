@@ -208,14 +208,50 @@ Page({
             })
           }else{
             wx.showToast({
-              icon: 'success',
+              icon: 'loading',
               title: '验证通过',
-              duration: 1500,
+              duration: 1000,
             })
-            await util.sleep(1500)
+            await util.sleep(1000)
             console.log('再进行下一步操作')
   
             // 调用写好的云函数接口将当前用户openid提交至数据库相应记录
+            const done = (await wx.cloud.callFunction({
+              name: 'setOpenId',
+              data: {
+                type: 'school',
+                obj_id: this.data.selectedSchool._id,
+              },
+            })).result
+            console.log('云函数返回结果', done)
+            if(done.ok){
+              console.log('绑定成功')
+              wx.showToast({
+                icon: 'loading',
+                title: '绑定成功',
+                duration: 1000,
+              })
+
+              // 重置缓存当中的用户信息
+              const user_consult = await db.collection('user').where({
+                _openid: '{openid}',
+              }).get()
+              const userInfo = user_consult.data[0]
+              wx.setStorageSync('userInfo', userInfo)
+
+              // 设置新绑定身份为当前身份
+              wx.setStorageSync('actorIndex', userInfo.actors.length - 1)
+
+              await util.sleep(1000)
+              wx.switchTab({url: '/pages/user/user'})
+            }else{
+              console.log('绑定失败', done.log)
+              wx.showToast({
+                icon: 'error',
+                title: '绑定失败',
+                duration: 1500,
+              })
+            }
           }
         }else{
           this.setData({

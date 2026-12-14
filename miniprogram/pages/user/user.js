@@ -1,6 +1,7 @@
 // pages/user/user.js
 const db = wx.cloud.database()
 const _ = db.command
+const util = require('../../utils/util.js')
 Page({
 
   /**
@@ -11,10 +12,10 @@ Page({
       avatarUrl: 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png',
       nickName: '你还没有登录',
     },
-    currentActor: {
-      actorType: 0,
-      actorShow: '无',
-    },
+    
+    // 当前身份文字显示
+    currentActorShow: '无',
+
     // 登录标志
     no_login: true,
   },
@@ -36,14 +37,24 @@ Page({
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
+  async onShow() {
     // 从缓存当中读取用户信息并填充
     const userInfo = wx.getStorageSync('userInfo')
+    const actorIndex = wx.getStorageSync('actorIndex')
     if(userInfo != ''){
       this.setData({
         userInfo,
         no_login: false,
       })
+
+      // 显示身份信息
+      if(actorIndex !== '' && actorIndex < userInfo.actors.length){
+        let currentActor = userInfo.actors[actorIndex]
+        const actorShow = await util.makeActorShow(currentActor)
+        this.setData({
+          currentActorShow: actorShow.actorShow,
+        })
+      }
     }
   },
 
@@ -104,6 +115,16 @@ Page({
         userInfo: userInfo[0],
         no_login: false,
       })
+
+      // 尝试获取当前身份
+      const actorIndex = wx.getStorageSync('actorIndex')
+      if(actorIndex !== '' && actorIndex < userInfo[0].actors.length){
+        let currentActor = userInfo[0].actors[actorIndex]
+        const actorShow = await util.makeActorShow(currentActor)
+        this.setData({
+          currentActorShow: actorShow.actorShow,
+        })
+      }
     }
   },
 
@@ -114,10 +135,7 @@ Page({
         avatarUrl: 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png',
         nickName: '你还没有登录',
       },
-      currentActor: {
-        actorType: 0,
-        actorShow: '无',
-      },
+      currentActorShow: '无',
     })
 
     // 清除缓存

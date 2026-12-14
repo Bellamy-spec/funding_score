@@ -20,6 +20,7 @@
       </view>
       <view class="arrow">›</view>
     </view>
+    <view class="tip-err">{{ schoolTip }}</view>
 
     <view class="role-card role-teacher" hover-class="card-hover" bind:tap="onSelectRole" data-role="teacher">
       <view class="icon-box teacher-bg">
@@ -31,6 +32,7 @@
       </view>
       <view class="arrow">›</view>
     </view>
+    <view class="tip-err">{{ gcTip }}</view>
 
     <view class="role-card role-parent" hover-class="card-hover" bind:tap="onSelectRole" data-role="student">
       <view class="icon-box parent-bg">
@@ -42,6 +44,7 @@
       </view>
       <view class="arrow">›</view>
     </view>
+    <view class="tip-err">{{ studentTip }}</view>
 
   </view>
 

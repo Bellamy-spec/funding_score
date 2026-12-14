@@ -1,18 +1,25 @@
 // pages/choose_actor/choose_actor.js
+const util = require('../../utils/util.js')
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    userInfo: {},
+    schoolTip: '',
+    gcTip: '',
+    studentTip: '',
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    // 从缓存当中拿到用户信息
+    const userInfo = wx.getStorageSync('userInfo')
+    console.log('拿到用户信息', userInfo)
+    this.setData({userInfo})
   },
 
   /**
@@ -64,11 +71,22 @@ Page({
 
   },
 
-  onSelectRole(e){
+  async onSelectRole(e){
     const role = e.currentTarget.dataset.role
     switch(role){
       case 'admin':
-        this.addAdmin()
+        // 检验是否已绑定
+        const checkBind = await util.includeActorType('school', this.data.userInfo.actors)
+        if(checkBind.result){
+          const objName = checkBind.objName
+          const tipShow = `您已绑定${objName}，如需更改绑定，请先在「身份管理」中解绑`
+          this.setData({
+            schoolTip: tipShow,
+          })
+        }else{
+          // 未绑定，可以进行下一步操作
+          this.addAdmin()
+        }
         break
 
       case 'teacher':

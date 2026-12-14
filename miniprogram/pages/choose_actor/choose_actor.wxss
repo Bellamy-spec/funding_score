@@ -94,3 +94,9 @@ page {
   font-size: 24rpx;
   color: #bbb;
 }
+
+.tip-err {
+  margin-bottom: 30rpx;
+  font-size: 23rpx;
+  color: #fc0707;
+}

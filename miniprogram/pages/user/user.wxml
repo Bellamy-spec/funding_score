@@ -8,7 +8,7 @@
     <view wx:else class="login-btn" bind:tap="onLogoutTap">退出登录</view>
 
     <!-- 左上角提示当前身份 -->
-    <view class="actor-show">当前身份：{{ currentActor.actorShow }}</view>
+    <view class="actor-show">当前身份：{{ currentActorShow }}</view>
 
     <!-- 用户信息 -->
     <view class="user-info">
