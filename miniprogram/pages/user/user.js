@@ -2,6 +2,7 @@
 const db = wx.cloud.database()
 const _ = db.command
 const util = require('../../utils/util.js')
+const app = getApp()
 Page({
 
   /**
@@ -55,6 +56,15 @@ Page({
           currentActorShow: actorShow.actorShow,
         })
       }
+    }else{
+      this.setData({
+        no_login: true,
+        userInfo: {
+          avatarUrl: 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png',
+          nickName: '你还没有登录',
+        },
+        currentActorShow: '无',
+      })
     }
   },
 
@@ -62,7 +72,8 @@ Page({
    * 生命周期函数--监听页面隐藏
    */
   onHide() {
-
+    app.globalData.no_login = this.data.no_login
+    app.globalData.userInfo = this.data.userInfo
   },
 
   /**
@@ -128,20 +139,6 @@ Page({
     }
   },
 
-  onLogoutTap(){
-    this.setData({
-      no_login: true,
-      userInfo: {
-        avatarUrl: 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png',
-        nickName: '你还没有登录',
-      },
-      currentActorShow: '无',
-    })
-
-    // 清除缓存
-    wx.setStorageSync('userInfo', '')
-  },
-
   onAddActor(){
     if(this.data.no_login){
       wx.showToast({
@@ -203,5 +200,8 @@ Page({
 
   onSettings(){
     console.log('可收录更多与系统有关事项')
+    wx.navigateTo({
+      url: '/pages/settings/settings',
+    })
   },
 })

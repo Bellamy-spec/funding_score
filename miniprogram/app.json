@@ -5,6 +5,7 @@
     "pages/register/register",
     "pages/choose_actor/choose_actor",
     "pages/add_admin/add_admin",
+    "pages/settings/settings",
     "pages/index/index",
     "pages/example/index"
   ],
@@ -35,5 +36,8 @@
   },
   "sitemapLocation": "sitemap.json",
   "style": "v2",
-  "lazyCodeLoading": "requiredComponents"
+  "lazyCodeLoading": "requiredComponents",
+  "useExtendedLib": {
+    "weui": true
+  }
 }
