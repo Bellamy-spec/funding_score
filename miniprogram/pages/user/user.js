@@ -183,6 +183,9 @@ Page({
       })
     }else{
       console.log('准备进行身份管理')
+      wx.navigateTo({
+        url: '/pages/actor_manage/actor_manage',
+      })
     }
   },
 

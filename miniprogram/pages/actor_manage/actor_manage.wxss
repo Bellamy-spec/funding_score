@@ -1,0 +1,309 @@
+/* pages/actor_manage/actor_manage.wxss */
+.page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding: 24rpx 24rpx 60rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 顶部说明 ===== */
+.header {
+  padding: 8rpx 10rpx 24rpx;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 10rpx;
+}
+
+.header-desc {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+/* ===== 身份卡片 ===== */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.card {
+  position: relative;
+  background: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+/* 选中态：绿色描边 + 极浅绿底 */
+.card--active {
+  border-color: #07c160;
+  background: linear-gradient(180deg, rgba(7, 193, 96, 0.04) 0%, #fff 60rpx);
+  box-shadow: 0 4rpx 16rpx rgba(7, 193, 96, 0.12);
+}
+
+/* ===== 左上角选中三角 ===== */
+.corner-flag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 56rpx 56rpx 0 0;
+  border-color: #07c160 transparent transparent transparent;
+}
+
+.corner-flag-text {
+  position: absolute;
+  top: -50rpx;
+  left: -50rpx;
+  width: 62rpx;
+  font-size: 18rpx;
+  color: #fff;
+  transform: rotate(-45deg);
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+/* ===== 卡片主体 ===== */
+.card-body {
+  padding: 32rpx 30rpx 20rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.card-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 类型标签：三种身份三套配色 */
+.type-tag {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 6rpx;
+  margin-right: 16rpx;
+  line-height: 1.3;
+}
+
+.type-tag--school { color: #fa8c16; background: rgba(250, 140, 22, 0.1); }
+.type-tag--gc { color: #1890ff; background: rgba(24, 144, 255, 0.1); }
+.type-tag--student { color: #07c160; background: rgba(7, 193, 96, 0.1); }
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.meta-icon {
+  font-size: 24rpx;
+  margin-right: 10rpx;
+  opacity: 0.7;
+}
+
+.meta-text {
+  font-size: 26rpx;
+  color: #888;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== 底部按钮区 ===== */
+.card-actions {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.btn--primary {
+  color: #07c160;
+  font-weight: 500;
+}
+
+.btn--danger {
+  color: #ff4d4f;
+  position: relative;
+}
+
+/* 两按钮中间竖分割线 */
+.btn--danger::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20rpx;
+  bottom: 20rpx;
+  width: 1rpx;
+  background: #f0f0f0;
+}
+
+.btn:active {
+  background: #fafafa;
+}
+
+/* 当前身份：主按钮置灰不可点 */
+.btn--disabled {
+  color: #ccc;
+  font-weight: 400;
+}
+
+.btn--disabled:active {
+  background: transparent;
+}
+
+/* ===== 空状态 ===== */
+.empty {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 80rpx 40rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.empty-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.empty-btn {
+  height: 80rpx;
+  line-height: 80rpx;
+  border: 1rpx solid #07c160;
+  color: #07c160;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.empty-btn:active {
+  background: rgba(7, 193, 96, 0.05);
+}
+
+/* ===== 底部绑定其他身份 ===== */
+.add-zone {
+  margin-top: 36rpx;
+}
+
+.add-title {
+  font-size: 24rpx;
+  color: #999;
+  padding: 0 10rpx 16rpx;
+}
+
+.add-list {
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.add-item {
+  display: flex;
+  align-items: center;
+  height: 96rpx;
+  padding: 0 30rpx;
+  position: relative;
+}
+
+.add-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 30rpx;
+  right: 0;
+  bottom: 0;
+  height: 1rpx;
+  background: #f0f0f0;
+  transform: scaleY(0.5);
+}
+
+.add-item:active {
+  background: #fafafa;
+}
+
+.add-icon {
+  font-size: 32rpx;
+  color: #07c160;
+  margin-right: 16rpx;
+  font-weight: 300;
+}
+
+.add-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+/* 右侧箭头（复用设置页样式） */
+.arrow {
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 2rpx solid #ccc;
+  border-right: 2rpx solid #ccc;
+  transform: rotate(45deg);
+}
+
+/* ===== 绑定身份 ===== */
+.bind-wrap {
+  margin: 60rpx 24rpx 0;
+}
+
+.bind-btn {
+  width: 100%;
+  height: 92rpx;
+  line-height: 92rpx;
+  background: #20ad03;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 12rpx;
+  border: none;
+  padding: 0;
+  box-shadow: 0 6rpx 16rpx rgba(255, 77, 79, 0.25);
+}

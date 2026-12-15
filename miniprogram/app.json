@@ -6,6 +6,7 @@
     "pages/choose_actor/choose_actor",
     "pages/add_admin/add_admin",
     "pages/settings/settings",
+    "pages/actor_manage/actor_manage",
     "pages/index/index",
     "pages/example/index"
   ],

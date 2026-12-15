@@ -29,6 +29,8 @@ const makeActorShow = async (actor) => {
   }
 }
 
+// 丰富身份对象字段
+
 module.exports = {    // 获取模块向外暴露的对象
   sleep: sleep,
   includeActorType: includeActorType,
