@@ -1,5 +1,6 @@
 // pages/actor_manage/actor_manage.js
 const app = getApp()
+const util = require('../../utils/util.js')
 Page({
 
   /**
@@ -8,12 +9,13 @@ Page({
   data: {
     userInfo: {},
     actorIndex: -1,
+    actors: [],
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {
+  async onLoad(options) {
     this.setData({
       userInfo: app.globalData.userInfo,
     })
@@ -21,6 +23,16 @@ Page({
     if(actorIndex !== ''){
       this.setData({actorIndex})
     }
+
+    // 丰富完善actor字段
+    var actors = []
+    for(var i = 0; i < this.data.userInfo.actors.length; i++){
+      let actor = this.data.userInfo.actors[i]
+      let actorShow = await util.makeActorShow(actor)
+      actor = {...actor, ...actorShow}
+      actors.push(actor)
+    }
+    this.setData({actors})
   },
 
   /**
@@ -70,5 +82,25 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+
+  onSwitch(e){
+    const actorIndex = e.currentTarget.dataset.index
+    console.log(actorIndex, this.data.actorIndex)
+    if(actorIndex === this.data.actorIndex){
+      console.log('已是当前身份')
+    }else{
+      console.log('即将切换到该身份', e)
+    }
+  },
+
+  onUnbind(e){
+    console.log('即将解除绑定', e)
+  },
+
+  onAddActor(){
+    wx.navigateTo({
+      url: '/pages/choose_actor/choose_actor',
+    })
+  },
 })

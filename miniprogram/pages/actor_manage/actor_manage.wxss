@@ -62,8 +62,8 @@
 
 .corner-flag-text {
   position: absolute;
-  top: -50rpx;
-  left: -50rpx;
+  top: -48rpx;
+  left: -15rpx;
   width: 62rpx;
   font-size: 18rpx;
   color: #fff;

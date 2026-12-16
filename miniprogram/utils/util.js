@@ -24,12 +24,18 @@ const makeActorShow = async (actor) => {
   // console.log('获取到的记录', obj)
   if(actor_type == 'school'){
     const objName = obj.school_name
+    const actorTypeName = '学校管理员'
     const actorShow = objName + '管理员'
-    return {objName, actorShow}
+    return {objName, actorTypeName, actorShow}
+  }
+
+  // 返回默认值
+  return {
+    objName: '',
+    actorTypeName: '',
+    actorShow: '',
   }
 }
-
-// 丰富身份对象字段
 
 module.exports = {    // 获取模块向外暴露的对象
   sleep: sleep,
