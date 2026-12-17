@@ -37,8 +37,33 @@ const makeActorShow = async (actor) => {
   }
 }
 
+// 判断两个对象相等
+const deepEqual = (a, b) => {
+  if(a === b){
+    return true
+  }
+
+  if(Array.isArray(a) && Array.isArray(b)) {
+    if (a.length !== b.length){
+      return false
+    }
+    return a.every((v, i) => deepEqual(v, b[i]))
+  }
+
+  if(typeof a === 'object' && typeof b === 'object' && a !== null && b !== null){
+    const keysA = Object.keys(a)
+    const keysB = Object.keys(b)
+    if(keysA.length !== keysB.length){
+      return false
+    }
+    return keysA.every(k => deepEqual(a[k], b[k]))
+  }
+  return false
+}
+
 module.exports = {    // 获取模块向外暴露的对象
   sleep: sleep,
   includeActorType: includeActorType,
   makeActorShow: makeActorShow,
+  deepEqual: deepEqual,
 }

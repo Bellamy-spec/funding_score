@@ -1,6 +1,8 @@
 // pages/actor_manage/actor_manage.js
 const app = getApp()
 const util = require('../../utils/util.js')
+const db = wx.cloud.database()
+const _ = db.command
 Page({
 
   /**
@@ -10,6 +12,8 @@ Page({
     userInfo: {},
     actorIndex: -1,
     actors: [],
+    dialogShow: false,
+    selectedActorIndex: -1,
   },
 
   /**
@@ -17,16 +21,7 @@ Page({
    */
   async onLoad(options) {
     this.setActorIndex()
-
-    // 丰富完善actor字段
-    var actors = []
-    for(var i = 0; i < this.data.userInfo.actors.length; i++){
-      let actor = this.data.userInfo.actors[i]
-      let actorShow = await util.makeActorShow(actor)
-      actor = {...actor, ...actorShow}
-      actors.push(actor)
-    }
-    this.setData({actors})
+    await this.fullActors()
   },
 
   /**
@@ -78,6 +73,18 @@ Page({
 
   },
 
+  // 丰富完善actor字段
+  async fullActors(){
+    var actors = []
+    for(var i = 0; i < this.data.userInfo.actors.length; i++){
+      let actor = this.data.userInfo.actors[i]
+      let actorShow = await util.makeActorShow(actor)
+      actor = {...actor, ...actorShow}
+      actors.push(actor)
+    }
+    this.setData({actors})
+  },
+
   // 设置当前身份索引
   setActorIndex(){
     this.setData({
@@ -103,8 +110,8 @@ Page({
     }
   },
 
-  onUnbind(e){
-    const actorIndex = e.currentTarget.dataset.index
+  onUnbind(){
+    const actorIndex = this.data.selectedActorIndex
     console.log('即将解除绑定', actorIndex)
 
     // 调用云函数解除数据库当中的绑定
@@ -119,6 +126,38 @@ Page({
       const result = res.result
       if(result.ok){
         // 成功之后的操作
+        // 全面更新用户信息（页面、应用、缓存）
+        const userInfo = (await db.collection('user').where({
+          _openid: '{openid}',
+        }).get()).data[0]
+        this.setData({userInfo})
+        app.globalData.userInfo = userInfo
+        wx.setStorageSync('userInfo', userInfo)
+        await this.fullActors()
+
+        // 重新设置当前身份索引
+        if(actorIndex == this.data.actorIndex){
+          // 解除绑定为当前身份，将当前身份设为空值
+          console.log('走到这里')
+          wx.setStorageSync('actorIndex', '')
+          this.setData({
+            actorIndex: -1,
+          })
+        }else if(actorIndex < this.data.actorIndex){
+          // 解除身份绑定在当前身份之前，须将当前身份索引减一
+          const newActorIndex = this.data.actorIndex - 1
+          wx.setStorageSync('actorIndex', newActorIndex)
+          this.setData({
+            actorIndex: newActorIndex,
+          })
+        }
+
+        // 给出成功提示
+        wx.showToast({
+          icon: 'success',
+          title: '解绑成功',
+          duration: 1500,
+        })
       }else{
         wx.showToast({
           icon: 'error',
@@ -138,6 +177,24 @@ Page({
   onAddActor(){
     wx.navigateTo({
       url: '/pages/choose_actor/choose_actor',
+    })
+  },
+
+  confirmUnbind(e){
+    console.log('确认解除绑定', e)
+    this.setData({
+      dialogShow: false,
+    })
+    if(e.detail.index){
+      this.onUnbind()
+    }
+  },
+
+  showDialog(e){
+    console.log('选择解绑身份', e.currentTarget.dataset.index)
+    this.setData({
+      dialogShow: true,
+      selectedActorIndex: e.currentTarget.dataset.index,
     })
   },
 })

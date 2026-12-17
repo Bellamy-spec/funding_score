@@ -49,7 +49,7 @@
         >{{index === actorIndex ? '当前身份' : '切换到该身份'}}</view>
         <view
           class="btn btn--danger"
-          bindtap="onUnbind"
+          bindtap="showDialog"
           data-index="{{ index }}"
         >解除绑定</view>
       </view>
@@ -84,3 +84,9 @@
   </view>
 
 </view>
+
+<!-- 确认对话框 -->
+<mp-dialog title="解除绑定确认" show="{{ dialogShow }}" buttons="{{ [{text: '取消'}, {text: '确定'}] }}" 
+bindbuttontap="confirmUnbind">
+  <view>确定解除绑定?</view>
+</mp-dialog>

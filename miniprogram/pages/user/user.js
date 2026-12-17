@@ -12,6 +12,7 @@ Page({
     userInfo: {
       avatarUrl: 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png',
       nickName: '你还没有登录',
+      actors: [],
     },
     
     // 当前身份文字显示
@@ -19,26 +20,50 @@ Page({
 
     // 登录标志
     no_login: true,
+
+    // 顶部提示
+    toptipsShow: false,
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    // console.log('页面加载')
   },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
+    // 检测身份信息是否发生变化
+    db.collection('user').where({
+      _openid: '{openid}',
+    }).get().then(res => {
+      // console.log('获取到用户信息', res)
+      const userInfo = res.data[0]
+      // console.log(userInfo)
+      if(util.deepEqual(userInfo.actors, this.data.userInfo.actors)){
+        console.log('身份信息没变')
+      }else{
+        console.log('身份信息变了')
+        this.setData({
+          toptipsShow: true,
+        })
+        this.exitLogin()
 
+        // 清除缓存
+        wx.setStorageSync('userInfo', '')
+        wx.setStorageSync('actorIndex', '')
+      }
+    })
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
   async onShow() {
+    // console.log('页面显示')
     // 从缓存当中读取用户信息并填充
     const userInfo = wx.getStorageSync('userInfo')
     const actorIndex = wx.getStorageSync('actorIndex')
@@ -55,16 +80,13 @@ Page({
         this.setData({
           currentActorShow: actorShow.actorShow,
         })
+      }else{
+        this.setData({
+          currentActorShow: '无',
+        })
       }
     }else{
-      this.setData({
-        no_login: true,
-        userInfo: {
-          avatarUrl: 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png',
-          nickName: '你还没有登录',
-        },
-        currentActorShow: '无',
-      })
+      this.exitLogin()
     }
   },
 
@@ -205,6 +227,18 @@ Page({
     console.log('可收录更多与系统有关事项')
     wx.navigateTo({
       url: '/pages/settings/settings',
+    })
+  },
+
+  exitLogin(){
+    this.setData({
+      no_login: true,
+      userInfo: {
+        avatarUrl: 'cloud://decent-wildcat-d0ggmdykh0523182f.avatars/avatars/no_login.png',
+        nickName: '你还没有登录',
+        actors: [],
+      },
+      currentActorShow: '无',
     })
   },
 })
