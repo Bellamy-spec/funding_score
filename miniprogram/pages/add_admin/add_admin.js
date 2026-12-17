@@ -219,6 +219,7 @@ Page({
             const done = (await wx.cloud.callFunction({
               name: 'setOpenId',
               data: {
+                mode: 'bind',
                 type: 'school',
                 obj_id: this.data.selectedSchool._id,
               },
