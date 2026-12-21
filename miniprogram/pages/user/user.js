@@ -241,4 +241,16 @@ Page({
       currentActorShow: '无',
     })
   },
+
+  async reloadAvatar(){
+    const userInfo = (await db.collection('user').where({
+      _openid: '{openid}',
+    }).get()).data
+    if(userInfo.length > 0){
+      this.setData({
+        userInfo: userInfo[0]
+      })
+      wx.setStorageSync('userInfo', userInfo[0])
+    }
+  },
 })

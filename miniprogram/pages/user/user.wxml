@@ -12,7 +12,7 @@
 
     <!-- 用户信息 -->
     <view class="user-info">
-      <image class="avatar" src="{{ userInfo.avatarUrl }}" />
+      <image class="avatar" src="{{ userInfo.avatarUrl }}" bind:tap="reloadAvatar" />
       <text class="nickname">{{ userInfo.nickName }}</text>
     </view>
   </view>
