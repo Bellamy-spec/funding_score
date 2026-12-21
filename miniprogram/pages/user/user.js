@@ -247,6 +247,7 @@ Page({
       _openid: '{openid}',
     }).get()).data
     if(userInfo.length > 0){
+      console.log('重新加载用户信息', userInfo[0])
       this.setData({
         userInfo: userInfo[0]
       })
