@@ -14,11 +14,11 @@ Page({
       {id: 1, name: '功能1', icon: '', badge: ''},
       {id: 2, name: '功能2', icon: '', badge: ''},
       {id: 3, name: '功能3', icon: '', badge: ''},
-      {id: 4, name: '功能4', icon: '', badge: ''},
-      {id: 5, name: '功能5', icon: '', badge: ''},
-      {id: 6, name: '功能6', icon: '', badge: ''},
-      {id: 7, name: '功能7', icon: '', badge: ''},
-      {id: 8, name: '功能8', icon: '', badge: ''}
+      // {id: 4, name: '功能4', icon: '', badge: ''},
+      // {id: 5, name: '功能5', icon: '', badge: ''},
+      // {id: 6, name: '功能6', icon: '', badge: ''},
+      // {id: 7, name: '功能7', icon: '', badge: ''},
+      // {id: 8, name: '功能8', icon: '', badge: ''},
     ],
   },
 
@@ -76,5 +76,22 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+
+  onBannerChange(){
+    var bannerIndex = this.data.currentBanner
+    bannerIndex++
+    if(bannerIndex >= this.data.bannerList.length){
+      bannerIndex = bannerIndex - this.data.bannerList.length
+    }
+    console.log(`播放序号为${bannerIndex}的图片`)
+    this.setData({
+      currentBanner: bannerIndex
+    })
+  },
+
+  onBannerTap(e){
+    const bannerIndex = e.currentTarget.dataset.index + 1
+    console.log(`点击顶部第${bannerIndex}张图片`)
+  },
 })

@@ -6,8 +6,8 @@
     <swiper
       class="banner-swiper"
       indicator-dots="{{ bannerList.length > 1 }}"
-      indicator-color="rgba(255,255,255,0.4)"
-      indicator-active-color="#ffffff"
+      indicator-color="rgba(255,255,255,0.8)"
+      indicator-active-color="#2971f6"
       autoplay="{{ bannerList.length > 1 }}"
       circular="{{ bannerList.length > 1 }}"
       interval="4000"
