@@ -5,7 +5,21 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    bannerList: [
+      {id: 1, img: '/images/main.png', desc: '数字化平台首页截图'},
+      {id: 2, img: '/images/text.png', desc: '机构名称'},
+    ],
+    currentBanner: 0,
+    gridList: [
+      {id: 1, name: '功能1', icon: '', badge: ''},
+      {id: 2, name: '功能2', icon: '', badge: ''},
+      {id: 3, name: '功能3', icon: '', badge: ''},
+      {id: 4, name: '功能4', icon: '', badge: ''},
+      {id: 5, name: '功能5', icon: '', badge: ''},
+      {id: 6, name: '功能6', icon: '', badge: ''},
+      {id: 7, name: '功能7', icon: '', badge: ''},
+      {id: 8, name: '功能8', icon: '', badge: ''}
+    ],
   },
 
   /**

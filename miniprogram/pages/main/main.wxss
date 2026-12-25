@@ -1,1 +1,136 @@
 /* pages/main/main.wxss */
+.page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding-bottom: 40rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 上部：轮播头图 ===== */
+.banner {
+  position: relative;
+  width: 100%;
+  background: #e8e8e8;   /* 图片加载前的占位底色，避免白闪 */
+  overflow: hidden;
+}
+
+/* swiper 高度由内部 widthFix 图片撑开，见下方说明 */
+.banner-swiper {
+  width: 100%;
+  height: auto;
+}
+
+.banner-img {
+  width: 100%;
+  display: block;   /* 去掉图片底部空隙 */
+}
+
+/* 右下角页码 */
+.banner-badge {
+  position: absolute;
+  right: 24rpx;
+  bottom: 24rpx;
+  padding: 4rpx 16rpx;
+  font-size: 20rpx;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 20rpx;
+  line-height: 1.6;
+}
+
+/* ===== 中部：功能栅格 ===== */
+.grid-card {
+  margin: 24rpx 24rpx 0;
+  background: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+  padding: 20rpx 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 32rpx;
+}
+
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.grid-item--hover {
+  opacity: 0.6;
+}
+
+.grid-icon-wrap {
+  position: relative;
+  width: 88rpx;
+  height: 88rpx;
+  margin-bottom: 12rpx;
+}
+
+.grid-icon {
+  width: 88rpx;
+  height: 88rpx;
+  display: block;
+}
+
+.grid-text {
+  font-size: 24rpx;
+  color: #333;
+  line-height: 1.3;
+  max-width: 140rpx;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 右上角小红点/数字角标 */
+.grid-dot {
+  position: absolute;
+  top: -4rpx;
+  right: -4rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  font-size: 18rpx;
+  color: #fff;
+  background: #ff4d4f;
+  border-radius: 16rpx;
+  line-height: 32rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* ===== 下部：占位区 ===== */
+.bottom {
+  margin: 24rpx 24rpx 0;
+}
+
+.bottom-title {
+  font-size: 24rpx;
+  color: #999;
+  padding: 0 10rpx 16rpx;
+}
+
+.bottom-placeholder {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 70rpx 40rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.bottom-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+  opacity: 0.5;
+}
+
+.bottom-text {
+  font-size: 26rpx;
+  color: #999;
+}

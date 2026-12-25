@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/user/user",
     "pages/main/main",
+    "pages/user/user",
     "pages/register/register",
     "pages/choose_actor/choose_actor",
     "pages/add_admin/add_admin",
