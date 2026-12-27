@@ -54,6 +54,12 @@
   row-gap: 32rpx;
 }
 
+.grid-title {
+  font-size: 24rpx;
+  color: #999;
+  padding: 4rpx 30rpx 20rpx;
+}
+
 .grid-item {
   display: flex;
   flex-direction: column;

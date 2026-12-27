@@ -37,6 +37,13 @@ Page({
 
     // 顶部提示
     toptipsShow: false,
+
+    // 下部更多
+    moreList: [
+      {id: 1, name: '使用说明', icon: '/images/quiry.png', badge: ''},
+      {id: 2, name: '政策解读', icon: '/images/invoice.png', badge: ''},
+      {id: 3, name: '公示公告', icon: '/images/orders.png', badge: ''},
+    ],
   },
 
   /**
@@ -191,5 +198,22 @@ Page({
         console.log('进行学生管理')
         break
     }
-  }
+  },
+
+  onMoreTap(e){
+    const methodId = e.currentTarget.dataset.item.id
+    switch(methodId){
+      case 1:
+        console.log('查看系统使用说明')
+        break
+
+      case 2:
+        console.log('查看相关资助政策')
+        break
+
+      case 3:
+        console.log('查看公示公告')
+        break
+    }
+  },
 })

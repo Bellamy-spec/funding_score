@@ -34,6 +34,7 @@
 
   <!-- ===== 中部：功能按钮 grid，一排4个，预留两排 ===== -->
   <view class="grid-card">
+    <view class="grid-title">基础功能</view>
     <view class="grid">
       <view
         class="grid-item"
@@ -53,11 +54,31 @@
   </view>
 
   <!-- ===== 下部：占位区（可替换成公告/卡片/列表等） ===== -->
-  <view class="bottom">
+  <!-- <view class="bottom">
     <view class="bottom-title">更多内容</view>
     <view class="bottom-placeholder">
       <view class="bottom-icon">🗂</view>
       <view class="bottom-text">此区域暂空，可后续扩展</view>
+    </view>
+  </view> -->
+  <!-- ===== 下部：更多内容，同为 2 * 4 grid ===== -->
+  <view class="grid-card">
+    <view class="grid-title">更多内容</view>
+    <view class="grid">
+      <view
+        class="grid-item"
+        wx:for="{{ moreList }}"
+        wx:key="id"
+        bindtap="onMoreTap"
+        data-item="{{ item }}"
+        hover-class="grid-item--hover"
+      >
+        <view class="grid-icon-wrap">
+          <image class="grid-icon" src="{{ item.icon }}" mode="aspectFit" />
+          <view class="grid-dot" wx:if="{{ item.badge }}">{{ item.badge }}</view>
+        </view>
+        <text class="grid-text">{{ item.name }}</text>
+      </view>
     </view>
   </view>
 
