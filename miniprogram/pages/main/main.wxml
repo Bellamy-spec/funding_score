@@ -40,7 +40,7 @@
         wx:for="{{ gridList }}"
         wx:key="id"
         bindtap="onGridTap"
-        data-item="{{item}}"
+        data-item="{{ item }}"
         hover-class="grid-item--hover"
       >
         <view class="grid-icon-wrap">
@@ -62,3 +62,7 @@
   </view>
 
 </view>
+
+<!-- 顶部提示 -->
+<mp-toptips msg="身份信息发生变化，请重新登录！" type="error" show="{{ toptipsShow }}" delay="4000">
+</mp-toptips>

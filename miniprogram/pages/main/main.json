@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "mp-toptips": "/miniprogram_npm/weui-miniprogram/toptips/toptips"
+  },
   "navigationBarTitleText": "郑州市普通高中资助量化评分系统"
 }
