@@ -1,0 +1,104 @@
+<!--pages/classManage/classManage.wxml-->
+<view class="page">
+
+<!-- ===== 顶部搜索 ===== -->
+<view class="search-bar">
+  <view class="search-box">
+    <text class="search-icon">🔍</text>
+    <input
+      class="search-input"
+      placeholder="搜索班级 / 班主任"
+      placeholder-class="search-ph"
+      value="{{ keyword }}"
+      bindinput="onSearchInput"
+    />
+    <view class="search-clear" wx:if="{{ keyword }}" bindtap="onClearSearch">✕</view>
+  </view>
+</view>
+
+<!-- ===== 操作栏：仅保留新增主按钮 ===== -->
+<view class="toolbar">
+  <view class="btn-primary" bindtap="onAddClick">
+    <text class="btn-plus">＋</text>
+    <text>新增班级</text>
+  </view>
+  <!-- <view class="toolbar-total" wx:if="{{total > 0}}">共 {{total}} 个班</view> -->
+</view>
+
+<!-- ===== 班级卡片列表 ===== -->
+<view class="card-list" wx:if="{{ classList.length > 0 }}">
+  <view class="card" wx:for="{{ classList }}" wx:key="id">
+    <view class="card-head">
+      <view class="class-name">{{ item.name }}</view>
+      <view class="student-count">{{ item.studentCount }}人</view>
+    </view>
+
+    <view class="card-body">
+      <view class="field">
+        <text class="field-label">班主任</text>
+        <text class="field-value">{{ item.headTeacher || '未设置' }}</text>
+      </view>
+      <view class="field">
+        <text class="field-label">联系方式</text>
+        <text class="field-value {{ item.phone ? 'phone' : '' }}" bindtap="onCallTap" data-phone="{{ item.phone }}">
+          {{ item.phone || '未填写' }}
+        </text>
+      </view>
+      <!-- <view class="field" wx:if="{{ item.remark }}">
+        <text class="field-label">备注</text>
+        <text class="field-value">{{ item.remark }}</text>
+      </view> -->
+    </view>
+
+    <view class="card-actions">
+      <view class="act act--edit" catchtap="onEdit" data-id="{{ item._id }}" data-index="{{ index }}">
+        <text class="act-icon">✎</text>
+        <text>修改</text>
+      </view>
+      <view class="act act--del" catchtap="onDelete" data-id="{{ item._id }}" data-index="{{ index }}">
+        <text class="act-icon">🗑</text>
+        <text>删除</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- ===== 空状态（无数据 / 搜索无结果） ===== -->
+<view class="empty" wx:if="{{ classList.length === 0 && !loading }}">
+  <view class="empty-icon">{{ keyword ? '🔍' : '📋' }}</view>
+  <view class="empty-title">{{ keyword ? '未找到匹配班级' : '暂无班级' }}</view>
+  <view class="empty-desc">{{ keyword ? '换个关键词试试' : '点击上方「新增班级」开始添加' }}</view>
+</view>
+
+<!-- ===== 触底加载状态区 ===== -->
+<view class="load-more" wx:if="{{ classList.length > 0 }}">
+  <view class="load-more-inner" wx:if="{{ loading }}">
+    <view class="spinner"></view>
+    <text class="load-more-text">加载中…</text>
+  </view>
+  <text class="load-more-text" wx:elif="{{ noMore }}">— 没有更多了 —</text>
+  <text class="load-more-text" wx:else>上拉加载更多</text>
+</view>
+
+<!-- ===== 新增方式选择弹层 ===== -->
+<view class="mask" wx:if="{{ showAddSheet }}" bindtap="onCloseSheet"></view>
+<view class="sheet {{showAddSheet ? 'sheet--show' : ''}}">
+  <view class="sheet-title">选择新增方式</view>
+  <view class="sheet-item" bindtap="onSingleAdd">
+    <text class="sheet-icon">✎</text>
+    <view class="sheet-text">
+      <view class="sheet-name">单个新增</view>
+      <view class="sheet-desc">手动填写一个班级的信息</view>
+    </view>
+  </view>
+  <view class="sheet-item" bindtap="onBatchImport">
+    <text class="sheet-icon">📥</text>
+    <view class="sheet-text">
+      <view class="sheet-name">模板批量导入</view>
+      <view class="sheet-desc">下载模板，填好后一次性导入</view>
+    </view>
+  </view>
+  <view class="sheet-cancel" bindtap="onCloseSheet">取消</view>
+</view>
+
+</view>

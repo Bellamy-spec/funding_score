@@ -192,6 +192,9 @@ Page({
 
       case 2:
         console.log('进行班级设置')
+        wx.navigateTo({
+          url: '/pages/classManage/classManage',
+        })
         break
 
       case 3:
