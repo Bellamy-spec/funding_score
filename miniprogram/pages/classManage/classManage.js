@@ -4,6 +4,7 @@ const { default: util } = require("../../utils/util")
 const PAGE_SIZE = 3   // 每次加载条数，内部常量，用户无感
 const db = wx.cloud.database()
 const _ = db.command
+const $ = _.aggregate
 
 Page({
 
@@ -116,9 +117,11 @@ Page({
   async loadList(){
     console.log('准备加载班级数据')
     const schoolId = this.data.currentActor.id_related
-    const classList = (await db.collection('gc').where({
+    const classList = (await db.collection('gc').aggregate().match({
       schoolBelong: schoolId,
-    }).get()).data
+    }).addFields({
+      checked: $.literal(false),
+    }).end()).list
     this.setData({classList})
   },
 

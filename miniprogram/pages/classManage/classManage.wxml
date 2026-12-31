@@ -63,8 +63,8 @@
 
     <!-- 批量模式：左侧多选框 -->
     <view class="card-checkbox" wx:if="{{ batchMode }}" bindtap="onToggleSelect" data-id="{{ item._id }}">
-      <view class="checkbox {{ isSelected(item._id) ? 'checkbox--checked' : '' }}">
-        <text class="check-mark" wx:if="{{ isSelected(item._id) }}">✓</text>
+      <view class="checkbox {{ item.checked ? 'checkbox--checked' : '' }}">
+        <text class="check-mark" wx:if="{{ item.checked }}">✓</text>
       </view>
     </view>
 
