@@ -130,7 +130,7 @@
 .field {
   display: flex;
   align-items: center;
-  padding: 12rpx 0;
+  padding: 10rpx 0;
 }
 
 .field-label {
@@ -148,6 +148,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* margin-bottom: 10rpx */
 }
 
 .field-value.phone {
@@ -337,4 +338,183 @@
   color: #666;
   background: #f5f6f8;
   border-radius: 12rpx;
+}
+
+/* 班主任头像 */
+.teacher-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.teacher-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #e8e8e8;   /* 加载前占位底色 */
+}
+
+.teacher-name {
+  font-size: 26rpx;
+  color: #666;
+  margin-left: 14rpx;
+  max-width: 180rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field-value.unbind {
+  color: #bbb;
+  /* margin-bottom: 0; */
+  margin-top: 5rpx;
+}
+
+/* ===== 操作栏左组 ===== */
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+/* 批量管理按钮（描边样式，和主按钮区分） */
+.btn-batch {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 28rpx;
+  background: #fff;
+  color: #07c160;
+  font-size: 28rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid #07c160;
+  box-sizing: border-box;
+}
+
+.btn-batch:active {
+  background: rgba(7, 193, 96, 0.06);
+}
+
+.btn-batch--active {
+  background: #07c160;
+  color: #fff;
+}
+
+/* ===== 批量操作条 ===== */
+.batch-bar {
+  background: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+.batch-select-all {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.batch-select-text {
+  font-size: 28rpx;
+  color: #333;
+  margin-left: 16rpx;
+}
+
+.batch-count {
+  font-size: 24rpx;
+  color: #07c160;
+  margin-left: auto;
+}
+
+.batch-actions {
+  display: flex;
+}
+
+.batch-act {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  font-size: 28rpx;
+  position: relative;
+}
+
+.batch-act:active {
+  background: #fafafa;
+}
+
+.batch-act--unbind {
+  color: #fa8c16;
+}
+
+.batch-act--del {
+  color: #ff4d4f;
+}
+
+.batch-act--del::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18rpx;
+  bottom: 18rpx;
+  width: 1rpx;
+  background: #f0f0f0;
+}
+
+.batch-act--disabled {
+  color: #ccc !important;
+}
+
+.batch-act--disabled:active {
+  background: transparent;
+}
+
+/* ===== 复选框 ===== */
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ccc;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.checkbox--checked {
+  background: #07c160;
+  border-color: #07c160;
+}
+
+.check-mark {
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+/* ===== 批量态卡片 ===== */
+.card {
+  display: flex;
+  align-items: stretch;
+}
+
+.card-checkbox {
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx 0 26rpx;
+}
+
+.card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.card--selected {
+  box-shadow: 0 0 0 2rpx rgba(7, 193, 96, 0.4);
 }

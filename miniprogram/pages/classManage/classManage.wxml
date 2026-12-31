@@ -16,50 +16,100 @@
   </view>
 </view>
 
-<!-- ===== 操作栏：仅保留新增主按钮 ===== -->
+<!-- ===== 操作栏 ===== -->
 <view class="toolbar">
-  <view class="btn-primary" bindtap="onAddClick">
-    <text class="btn-plus">＋</text>
-    <text>新增班级</text>
+  <view class="toolbar-left">
+    <view class="btn-primary" bindtap="onAddClick">
+      <text class="btn-plus">＋</text>
+      <text>新增班级</text>
+    </view>
+    <!-- 新增：批量管理按钮 -->
+    <view class="btn-batch {{ batchMode ? 'btn-batch--active' : '' }}" bindtap="onBatchModeToggle">
+      {{batchMode ? '退出批量' : '批量管理'}}
+    </view>
   </view>
-  <!-- <view class="toolbar-total" wx:if="{{total > 0}}">共 {{total}} 个班</view> -->
+  <view class="toolbar-total" wx:if="{{ total > 0 }}">共 {{ total }} 个班</view>
+</view>
+
+<!-- ===== 批量模式：全选条 + 批量操作栏 ===== -->
+<view class="batch-bar" wx:if="{{ batchMode }}">
+  <view class="batch-select-all" bindtap="onSelectAll">
+    <view class="checkbox {{ isAllSelected ? 'checkbox--checked' : '' }}">
+      <text class="check-mark" wx:if="{{ isAllSelected }}">✓</text>
+    </view>
+    <text class="batch-select-text">全选</text>
+    <text class="batch-count" wx:if="{{ selectedIds.length > 0 }}">已选 {{ selectedIds.length }} 项</text>
+  </view>
+
+  <view class="batch-actions">
+    <view
+      class="batch-act batch-act--unbind {{ selectedIds.length === 0 ? 'batch-act--disabled' : '' }}"
+      bindtap="onBatchUnbind"
+    >解除绑定</view>
+    <view
+      class="batch-act batch-act--del {{ selectedIds.length === 0 ? 'batch-act--disabled' : '' }}"
+      bindtap="onBatchDelete"
+    >删除</view>
+  </view>
 </view>
 
 <!-- ===== 班级卡片列表 ===== -->
 <view class="card-list" wx:if="{{ classList.length > 0 }}">
-  <view class="card" wx:for="{{ classList }}" wx:key="id">
-    <view class="card-head">
-      <view class="class-name">{{ item.name }}</view>
-      <view class="student-count">{{ item.studentCount }}人</view>
+  <view
+    class="card {{ batchMode && isSelected(item._id) ? 'card--selected' : '' }}"
+    wx:for="{{ classList }}"
+    wx:key="id"
+  >
+
+    <!-- 批量模式：左侧多选框 -->
+    <view class="card-checkbox" wx:if="{{ batchMode }}" bindtap="onToggleSelect" data-id="{{ item._id }}">
+      <view class="checkbox {{ isSelected(item._id) ? 'checkbox--checked' : '' }}">
+        <text class="check-mark" wx:if="{{ isSelected(item._id) }}">✓</text>
+      </view>
     </view>
 
-    <view class="card-body">
-      <view class="field">
-        <text class="field-label">班主任</text>
-        <text class="field-value">{{ item.headTeacher || '未设置' }}</text>
+    <view class="card-main">
+      <view class="card-head">
+        <view class="class-name">{{ item.name }}</view>
+        <view class="student-count">{{ item.studentCount }}人</view>
       </view>
-      <view class="field">
-        <text class="field-label">联系方式</text>
-        <text class="field-value {{ item.phone ? 'phone' : '' }}" bindtap="onCallTap" data-phone="{{ item.phone }}">
-          {{ item.phone || '未填写' }}
-        </text>
+
+      <view class="card-body">
+        <view class="field">
+          <text class="field-label">班主任</text>
+          <view class="teacher-wrap" wx:if="{{ item.headTeacherAvatar }}">
+            <image class="teacher-avatar" src="{{ item.headTeacherAvatar }}" mode="aspectFill" lazy-load />
+            <!-- <text class="teacher-name">{{ item.headTeacher || '' }}</text> -->
+          </view>
+          <text class="field-value unbind" wx:else>未绑定</text>
+        </view>
+        <view class="field">
+          <text class="field-label">联系方式</text>
+          <text 
+            class="field-value {{ item.headTeacherPhone ? 'phone' : ''}}" 
+            bindtap="onCallTap" 
+            data-phone="{{item.headTeacherPhone}}"
+          >{{item.headTeacherPhone || '未填写'}}</text>
+        </view>
+        <!-- <view class="field" wx:if="{{item.remark}}">
+          <text class="field-label">备注</text>
+          <text class="field-value">{{item.remark}}</text>
+        </view> -->
       </view>
-      <!-- <view class="field" wx:if="{{ item.remark }}">
-        <text class="field-label">备注</text>
-        <text class="field-value">{{ item.remark }}</text>
-      </view> -->
+
+      <!-- 非批量模式才显示单个操作按钮 -->
+      <view class="card-actions" wx:if="{{ !batchMode }}">
+        <view class="act act--edit" catchtap="onEdit" data-id="{{ item._id }}" data-index="{{ index }}">
+          <text class="act-icon">✎</text>
+          <text>修改</text>
+        </view>
+        <view class="act act--del" catchtap="showDialog" data-id="{{ item._id }}" data-index="{{ index }}">
+          <text class="act-icon">🗑</text>
+          <text>删除</text>
+        </view>
+      </view>
     </view>
 
-    <view class="card-actions">
-      <view class="act act--edit" catchtap="onEdit" data-id="{{ item._id }}" data-index="{{ index }}">
-        <text class="act-icon">✎</text>
-        <text>修改</text>
-      </view>
-      <view class="act act--del" catchtap="onDelete" data-id="{{ item._id }}" data-index="{{ index }}">
-        <text class="act-icon">🗑</text>
-        <text>删除</text>
-      </view>
-    </view>
   </view>
 </view>
 
@@ -102,3 +152,9 @@
 </view>
 
 </view>
+
+<!-- 确认对话框 -->
+<mp-dialog title="删除确认" show="{{ dialogShow }}" buttons="{{ [{text: '取消'}, {text: '确定'}] }}" 
+bindbuttontap="confirmDelete">
+  <view>确定删除?</view>
+</mp-dialog>

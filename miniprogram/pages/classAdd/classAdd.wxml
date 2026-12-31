@@ -1,0 +1,49 @@
+<!--pages/classAdd/classAdd.wxml-->
+<view class="page">
+
+<!-- ===== 表单 ===== -->
+<view class="form-card">
+  <view class="field-row">
+    <text class="field-label">班级名称</text>
+    <input
+      class="field-input"
+      placeholder="如：2026级1班"
+      placeholder-class="ph"
+      value="{{ form.name }}"
+      maxlength="20"
+      bindinput="onNameInput"
+    />
+  </view>
+
+  <view class="field-row">
+    <text class="field-label">班主任手机号</text>
+    <input
+      class="field-input"
+      type="number"
+      placeholder="预留手机号用于绑定班主任"
+      placeholder-class="ph"
+      value="{{ form.headTeacherPhone }}"
+      maxlength="11"
+      bindinput="onPhoneInput"
+    />
+  </view>
+</view>
+
+<!-- 提示 -->
+<view class="tip">
+  <text class="tip-icon">💡</text>
+  <text class="tip-text">班主任通过预留手机号短信验证，绑定为该班级班主任。</text>
+</view>
+
+<!-- ===== 提交按钮 ===== -->
+<view class="tip-err">{{ errMsg }}</view>
+<view class="submit-wrap">
+  <button
+    class="submit-btn {{ submitting ? 'submit-btn--disabled' : '' }}"
+    loading="{{ submitting }}"
+    disabled="{{ submitting || !canSubmit }}"
+    bindtap="onSubmit"
+  >提交</button>
+</view>
+
+</view>

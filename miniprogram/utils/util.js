@@ -61,9 +61,19 @@ const deepEqual = (a, b) => {
   return false
 }
 
+// 校验手机号格式正确性
+const correctPhone = (phone) => {
+  if(phone.length == 11 && phone.slice(0, 1) == '1'){
+    return true
+  }else{
+    return false
+  }
+}
+
 module.exports = {    // 获取模块向外暴露的对象
   sleep: sleep,
   includeActorType: includeActorType,
   makeActorShow: makeActorShow,
   deepEqual: deepEqual,
+  correctPhone: correctPhone,
 }

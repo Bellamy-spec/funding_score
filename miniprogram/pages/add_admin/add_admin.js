@@ -110,7 +110,7 @@ Page({
   },
 
   confirmCanSend(){
-    if(this.data.phone.length == 11 && this.data.phone.slice(0, 1) == '1'){
+    if(util.correctPhone(this.data.phone)){
       this.setData({
         canSend: true,
       })
