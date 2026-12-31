@@ -56,13 +56,18 @@
 <!-- ===== 班级卡片列表 ===== -->
 <view class="card-list" wx:if="{{ classList.length > 0 }}">
   <view
-    class="card {{ batchMode && isSelected(item._id) ? 'card--selected' : '' }}"
+    class="card {{ batchMode && item.checked ? 'card--selected' : '' }}"
     wx:for="{{ classList }}"
     wx:key="id"
   >
 
     <!-- 批量模式：左侧多选框 -->
-    <view class="card-checkbox" wx:if="{{ batchMode }}" bindtap="onToggleSelect" data-id="{{ item._id }}">
+    <view 
+      class="card-checkbox" wx:if="{{ batchMode }}" 
+      bindtap="onToggleSelect" 
+      data-id="{{ item._id }}" 
+      data-index="{{ index }}"
+    >
       <view class="checkbox {{ item.checked ? 'checkbox--checked' : '' }}">
         <text class="check-mark" wx:if="{{ item.checked }}">✓</text>
       </view>
@@ -88,7 +93,7 @@
           <text 
             class="field-value {{ item.headTeacherPhone ? 'phone' : ''}}" 
             bindtap="onCallTap" 
-            data-phone="{{item.headTeacherPhone}}"
+            data-phone="{{ item.headTeacherPhone }}"
           >{{item.headTeacherPhone || '未填写'}}</text>
         </view>
         <!-- <view class="field" wx:if="{{item.remark}}">

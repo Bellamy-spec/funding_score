@@ -234,15 +234,25 @@ Page({
       isAllSelected: !this.data.isAllSelected,
       selectedIds: isAll ? [] : all
     })
+
+    // 设置checked
+    for(var j = 0; j < this.data.classList.length; j++){
+      this.setData({
+        [`classList[${j}].checked`]: !isAll,
+      })
+    }
+
     console.log(this.data.selectedIds)
   },
 
   onToggleSelect(e){
     const id = e.currentTarget.dataset.id
+    const index = e.currentTarget.dataset.index
     const set = new Set(this.data.selectedIds)
     set.has(id) ? set.delete(id) : set.add(id)
     this.setData({
       selectedIds: [...set],
+      [`classList[${index}].checked`]: !this.data.classList[index].checked,
     })
     console.log(this.data.selectedIds)
   },
